@@ -1,7 +1,7 @@
 # The devx AI SDLC
 
-How we build software with agents, and the checks that make it safe to. Twenty short documents rather than
-one long one, because nobody reads a 92,000-word file.
+How we build software with agents, and the checks that make it safe to. Twenty-two short documents rather
+than one long one, because nobody reads a 92,000-word file.
 
 **Read this page first.** It is five minutes and it is enough to hold the shape in your head.
 
@@ -55,8 +55,17 @@ well-trodden the work is sets the leash, and that one is asked per ticket.
 wait time, review-agent dismissal rate, shortcuts taken, defects reaching a person, and how long
 accepted work waits to go live.
 
-**And the honest part.** Nothing here has run on a host. Every check is *written*, none is *proven*. Read
-that word literally wherever you meet it, and never quote a *written* row to a client as a guarantee.
+**And the honest part.** Some of this is now proven and some is still only *written*. A red required check
+has been observed blocking a merge on a real host, and `size`, `spec` and `gates` each reject their own
+violation and discriminate rather than blanket-fail. Code-owner review, the perimeter check and the review
+agent remain *written*. Read that word literally wherever you meet it, and never quote a *written* row to a
+client as a guarantee.
+
+**The bigger honest part.** Two controlled pilots have since tested the central claim and did not support
+it: on a detailed brief the control matched this process case for case, and on a vague brief it surfaced
+every tier-1 ambiguity too. What survived is custody of decisions and the divergence between two
+defensible products from one brief. The root [`README`](../README.md#honest-status) carries the numbers.
+No client project has run on this.
 
 ---
 
@@ -103,6 +112,9 @@ Handover, and [depth](05-depth.md) to decide what the project needs.
 | [17](17-artefacts.md) | The documents, and what happens to each | Unsure where information belongs, why a spec is written late, or why there is no learnings document |
 | [18](18-outcomes.md) | What this changes against AI with no process, and what it costs | Asking a team to adopt it, or telling a client what they get |
 | [19](19-first-run.md) | Choosing the first project, and what will go wrong | Before the first run, and before the demo |
+| [20](20-orientation.md) | Orientation — where the project is and what happens next | A session starts, or you are re-typing context into a fresh one |
+| [21](21-capability.md) | Capability — the half that produces, not the half that refuses | The repository can tell an agent it is wrong and cannot tell it what right looks like |
+| [22](22-edge-cases.md) | The cases this process does not yet handle, and the route for each | You have hit something the rules do not cover |
 
 A worked example of stage 00 lives in [`../demo/ops-todo-board/`](../demo/ops-todo-board/) — a
 fictional client, a real run of the process: a BRD, a discovery meeting, a Statement of Work, and the

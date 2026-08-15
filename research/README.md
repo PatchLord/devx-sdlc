@@ -12,6 +12,20 @@ cheap to absorb a new source without performing surgery on 72,000 words.
 | `open-questions.md` | The frontier. What we know we do not know. |
 | `experiments.md` | The evidence nobody will hand us. Hypothesis, falsifier, consequence. |
 
+## The two things that are not here
+
+Both are excluded for the same reason: **this repository is public.**
+
+`transcripts/` holds verbatim conference talks and articles belonging to the people who wrote them.
+Every source is cited in `ai-sdlc-sources.md` with a link; the raw text stays on the machine that
+fetched it.
+
+`research/forensics/` is the retrospective on this org's real delivery history — 243 repositories,
+31,555 commits, 220,339 file touches, 4,656 pull requests. Its data files name client repositories and
+score them on peer review, so it lives in **`devx-commerce/ai-sdlc-evidence`**, which is private,
+alongside both pilots and their sealed scoring instruments. Its aggregate findings can be quoted; its
+per-repo rows cannot.
+
 ## A research round
 
 **Batch, do not stream.** Editing the manual once per source is how you spend a day on a finding that
