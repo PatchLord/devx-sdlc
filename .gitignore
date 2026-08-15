@@ -1,2 +1,8 @@
 transcripts/
 .DS_Store
+.playwright-mcp
+
+# This repository is PUBLIC. The forensic study of the devx-commerce org names 243 client
+# repositories with their commit counts, PR latencies and peer-review rates. It lives in
+# devx-commerce/ai-sdlc-evidence, which is private. Never commit it here.
+research/forensics/

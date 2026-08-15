@@ -1,7 +1,7 @@
 # AI SDLC
 
 A software development lifecycle for teams where agents write most of the code and people stay
-accountable for it. Nineteen documents, a working set of enforcement gates, and the research behind both.
+accountable for it. Twenty-two documents, a working set of enforcement gates, and the research behind both.
 
 It exists because of one finding, which everything else follows from:
 
@@ -24,30 +24,62 @@ names the tier it is stuck at.
 
 ## Honest status
 
-**Nothing here has run end to end.** Four blocking questions in
-[`research/open-questions.md`](research/open-questions.md) are the same question in different clothes: no
-check has been proven to reject anything on a real host, the process has never survived a real project,
-the review agent's dismissal rate is unknown, and there is no defect baseline.
+**These documents were written before the experiments that tested them, and the experiments did not go
+our way.** Read this section before the rest.
 
-The evidence that does exist is narrow and pointed — in one internal pilot, requirements with a check
-behind them arrived **8 of 8**, and requirements written only as prose arrived **0 of 7**. That asymmetry
-is the entire argument for the approach, and it is not the same thing as proof that the approach works.
+Two controlled pilots ran on 8 August 2026 — each with an arm A built with this process and an arm B
+given the same brief without it, both scored by instruments committed to git *before either arm started*.
 
-Read [`docs/14-limits.md`](docs/14-limits.md) before believing any of it.
+| | Pilot 1 — detailed PRD | Pilot 2 — two-paragraph brief |
+|---|---|---|
+| Measured | 27 sealed acceptance cases, 7 traps | 14 sealed ambiguities, 4 tier-1 |
+| Arm A — process | 27/27, traps 7/7 | 13/14, **tier-1 4/4** |
+| Arm B — control | **27/27, traps 7/7** | 11/14, **tier-1 4/4** |
+
+**The correctness claim is not supported.** A dead heat on pilot 1, where the control was ~2.3× faster and
+shipped more tests at higher coverage. On pilot 2 the pre-registered falsifier fired: the control surfaced
+every tier-1 ambiguity too, in a design document it committed twenty minutes before its first line of
+code. It also was not a bare model — a free, already-installed design plugin was active, so the honest
+baseline is *"AI with the free tools a developer already has"*, and this process did not beat it on either
+primary metric.
+
+What survived is narrower, and was not what these documents set out to argue: **custody of decisions**
+(the control *closed* the open client questions; arm A *tracked* them with an owner and a date) and
+**divergence** — the same brief produced two defensible products differing on privacy, on authentication,
+and on whether leave already taken can be recorded at all. None of those differences is visible from the
+brief and none is a bug.
+
+Still open, and honestly so: the review agent's dismissal rate, a defect baseline, and whether one person
+can pick up another's phase from the artefacts alone. **No client project has run on this.** n = 2, one
+model, one machine, one developer — directional, never a rate.
+
+The internal-pilot asymmetry these documents were built on — requirements with a check behind them
+arriving **8 of 8** against **0 of 7** for requirements written only as prose — still stands, and is still
+one sample.
+
+Read [`docs/14-limits.md`](docs/14-limits.md) before believing any of it. All four blocking questions and
+their current state are in [`research/open-questions.md`](research/open-questions.md); everything behind
+the two pilots is in `devx-commerce/ai-sdlc-evidence`, which is private.
 
 ## Layout
 
 ```
-docs/       19 documents. The conclusions
+docs/       22 documents, plus their index. The conclusions
 research/   sources, an adjudication ledger, open questions, experiments. The working-out
 scripts/    check-docs.sh — verifies the set after any edit
 ```
 
-`docs/` describes a companion starter repository, inlined in full across
+`docs/` describes a companion starter repository, inlined across
 [`docs/06-enforcement.md`](docs/06-enforcement.md),
 [`docs/07-repository.md`](docs/07-repository.md) and
 [`docs/08-templates.md`](docs/08-templates.md) — every file, with the reasoning. Nothing is hidden behind
 a private dependency: you can reconstruct the whole thing from these documents.
+
+> **That inlining is stale.** The starter was rebuilt after these documents were written — renamed
+> `specs/` to `phases/`, cut to four commands and two gates, moved to lefthook and commitlint, and grew
+> six skills. `scripts/check-docs.sh` reports which files no longer match; run it with `STARTER=` pointing
+> at [`devx-commerce/devx-starter`](https://github.com/devx-commerce/devx-starter) to see the list. Read
+> the starter itself for what it does today, and these documents for the reasoning.
 
 `scripts/check-docs.sh` runs seven checks over the set, including that every percentage traces to a cited
 source. It skips the starter-inlining check when the starter is not alongside.
